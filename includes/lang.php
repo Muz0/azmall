@@ -112,6 +112,7 @@ function lang_strings(): array
             'cart'        => 'Səbət',
             'checkout'    => 'Sifariş',
             'contact'     => 'Əlaqə',
+            'profile'     => 'Profil',
             'search'      => 'Axtar',
             'categories'  => 'Kateqoriyalar',
             'price'       => 'Qiymət',
@@ -174,6 +175,7 @@ function lang_strings(): array
             'cart'        => 'Корзина',
             'checkout'    => 'Заказ',
             'contact'     => 'Контакты',
+            'profile'     => 'Профиль',
             'search'      => 'Поиск',
             'categories'  => 'Категории',
             'price'       => 'Цена',
@@ -236,6 +238,7 @@ function lang_strings(): array
             'cart'        => 'Cart',
             'checkout'    => 'Checkout',
             'contact'     => 'Contact',
+            'profile'     => 'Profile',
             'search'      => 'Search',
             'categories'  => 'Categories',
             'price'       => 'Price',
@@ -349,4 +352,23 @@ function lang_switcher_links(): array
     }
 
     return $links;
+}
+
+/**
+ * Get site name suffix for page titles based on current language.
+ * Usage: <title><?= htmlspecialchars($pageTitle) ?> <?= site_suffix() ?></title>
+ * Returns: " - Azmall" (az), " - Azmall" (ru), " - Azmall" (en)
+ */
+function site_suffix(): string
+{
+    return ' - Azmall';
+}
+
+/**
+ * Generate full page title with site name.
+ * Usage: <title><?= page_title($pageTitle) ?></title>
+ */
+function page_title(string $title): string
+{
+    return $title . site_suffix();
 }

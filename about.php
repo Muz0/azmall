@@ -21,7 +21,7 @@ $pageTitle   = lang('about');
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($lang) ?>">
 <head>
-  <title><?= htmlspecialchars(lang('about')) ?> - Azmall Az</title>
+  <title><?= page_title(lang('about')) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

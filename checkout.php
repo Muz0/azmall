@@ -1,11 +1,12 @@
 <?php
+require_once __DIR__ . '/includes/lang.php';
 $currentPage = 'checkout';
-$pageTitle = 'Sifariş';
+$pageTitle = lang('checkout');
 ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="<?= current_lang() ?>">
 <head>
-  <title>Sifariş - Azmall Az</title>
+  <title><?= page_title(lang('checkout')) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

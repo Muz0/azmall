@@ -22,7 +22,7 @@ if (!$product || $product['status'] !== 'published') {
     <!DOCTYPE html>
     <html lang="<?= $l ?>">
     <head>
-      <title><?= htmlspecialchars($pageTitle) ?> - Azmall</title>
+      <title><?= page_title(lang('no_product')) ?></title>
       <?php include 'includes/head.php'; ?>
     </head>
     <body>
@@ -83,7 +83,7 @@ $whatsappUrl = 'https://wa.me/' . site_setting('whatsapp_phone', '994XXXXXXXXX')
 <!DOCTYPE html>
 <html lang="<?= $l ?>">
 <head>
-  <title><?= htmlspecialchars($productName) ?> - Azmall</title>
+  <title><?= page_title($productName) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

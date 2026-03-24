@@ -2,12 +2,12 @@
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/lang.php';
 $currentPage = 'contact';
-$pageTitle = 'Əlaqə';
+$pageTitle = lang('contact');
 ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="<?= current_lang() ?>">
 <head>
-  <title>Əlaqə - Azmall Az</title>
+  <title><?= page_title(lang('contact')) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

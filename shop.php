@@ -165,7 +165,7 @@ function shopUrl(array $override = []): string
 <!DOCTYPE html>
 <html lang="<?= $l ?>">
 <head>
-  <title><?= htmlspecialchars($pageTitle) ?> - Azmall</title>
+  <title><?= page_title($pageTitle) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

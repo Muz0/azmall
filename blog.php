@@ -86,7 +86,7 @@ $currentPostTitle = $post[$titleField] ?? '';
 <!DOCTYPE html>
 <html lang="<?= $l ?>">
 <head>
-  <title><?= $postTitle ?> - Azmall</title>
+  <title><?= page_title($postTitle) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

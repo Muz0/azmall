@@ -1,11 +1,12 @@
 <?php
+require_once __DIR__ . '/includes/lang.php';
 $currentPage = 'profile';
-$pageTitle = 'Profil';
+$pageTitle = lang('profile');
 ?>
 <!DOCTYPE html>
-<html lang="az">
+<html lang="<?= current_lang() ?>">
 <head>
-  <title>Profil - Azmall Az</title>
+  <title><?= page_title(lang('profile')) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 

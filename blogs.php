@@ -23,7 +23,7 @@ $lastPage  = $paginated['last_page'];
 <!DOCTYPE html>
 <html lang="<?= $l ?>">
 <head>
-  <title><?= htmlspecialchars($pageTitle) ?> - Azmall Az</title>
+  <title><?= page_title(lang('blog')) ?></title>
   <?php include 'includes/head.php'; ?>
 </head>
 
