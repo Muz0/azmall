@@ -288,6 +288,15 @@ CREATE TABLE IF NOT EXISTS site_settings (
     youtube_video_id  VARCHAR(100) NULL,
     google_maps_embed TEXT NULL,
     video_thumbnail   VARCHAR(500) NULL,
+    -- SEO
+    meta_description  VARCHAR(160) NULL,
+    meta_keywords     VARCHAR(500) NULL,
+    og_default_image  VARCHAR(500) NULL,
+    og_site_name      VARCHAR(100) NULL,
+    -- Analytics
+    ga4_measurement_id VARCHAR(50) NULL,
+    gtm_container_id   VARCHAR(50) NULL,
+    fb_pixel_id       VARCHAR(50) NULL,
     updated_at        TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 SQL,
@@ -297,6 +306,29 @@ ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS site_name       VARCHAR(100) 
 SQL,
     <<<SQL
 ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS video_thumbnail VARCHAR(500) NULL;
+SQL,
+    // SEO fields
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS meta_description  VARCHAR(160) NULL;
+SQL,
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS meta_keywords     VARCHAR(500) NULL;
+SQL,
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS og_default_image  VARCHAR(500) NULL;
+SQL,
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS og_site_name      VARCHAR(100) NULL;
+SQL,
+    // Analytics fields
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS ga4_measurement_id VARCHAR(50) NULL;
+SQL,
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS gtm_container_id   VARCHAR(50) NULL;
+SQL,
+    <<<SQL
+ALTER TABLE site_settings ADD COLUMN IF NOT EXISTS fb_pixel_id        VARCHAR(50) NULL;
 SQL,
 
     // ── Banners ───────────────────────────────────────────────────

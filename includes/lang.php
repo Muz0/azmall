@@ -150,6 +150,8 @@ function lang_strings(): array
             'no_blogs'    => 'Heç bir blog yazısı tapılmadı.',
             'no_blog_post'=> 'Blog yazısı tapılmadı.',
             'recent_blogs'=> 'Son blog yazıları',
+            'page_not_found' => 'Səhifə tapılmadı',
+            'page_not_found_desc' => 'Axtardığınız səhifə mövcud deyil və ya köçürülüb.',
             'cart_empty'  => 'Səbətiniz boşdur.',
             'image'       => 'Şəkil',
             'cart_total'  => 'Səbət cəmi',
@@ -213,6 +215,8 @@ function lang_strings(): array
             'no_blogs'    => 'Записи в блоге не найдены.',
             'no_blog_post'=> 'Запись в блоге не найдена.',
             'recent_blogs'=> 'Последние записи в блоге',
+            'page_not_found' => 'Страница не найдена',
+            'page_not_found_desc' => 'Страница, которую вы ищете, не существует или была перемещена.',
             'cart_empty'  => 'Ваша корзина пуста.',
             'image'       => 'Фото',
             'cart_total'  => 'Итого в корзине',
@@ -276,6 +280,8 @@ function lang_strings(): array
             'no_blogs'    => 'No blog posts found.',
             'no_blog_post'=> 'Blog post not found.',
             'recent_blogs'=> 'Recent Blogs',
+            'page_not_found' => 'Page Not Found',
+            'page_not_found_desc' => 'The page you are looking for does not exist or has been moved.',
             'cart_empty'  => 'Your cart is empty.',
             'image'       => 'Image',
             'cart_total'  => 'Cart Total',
@@ -356,12 +362,14 @@ function lang_switcher_links(): array
 
 /**
  * Get site name suffix for page titles based on current language.
- * Usage: <title><?= htmlspecialchars($pageTitle) ?> <?= site_suffix() ?></title>
- * Returns: " - Azmall" (az), " - Azmall" (ru), " - Azmall" (en)
+ * Usage: <title><?= page_title($pageTitle) ?></title>
+ * Returns: " - Azmall" or custom site name from settings
  */
 function site_suffix(): string
 {
-    return ' - Azmall';
+    global $pdo;
+    $siteName = site_setting('site_name', 'Azmall');
+    return ' - ' . $siteName;
 }
 
 /**

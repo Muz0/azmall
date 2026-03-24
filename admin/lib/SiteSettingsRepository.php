@@ -24,6 +24,15 @@ class SiteSettingsRepository
         'google_maps_embed',
         'site_name',
         'video_thumbnail',
+        // SEO
+        'meta_description',
+        'meta_keywords',
+        'og_default_image',
+        'og_site_name',
+        // Analytics
+        'ga4_measurement_id',
+        'gtm_container_id',
+        'fb_pixel_id',
     ];
 
     public function __construct(private PDO $db)

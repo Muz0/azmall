@@ -11,6 +11,13 @@ $sf = lang_field('subtitle');
 $df = lang_field('description');
 $bf = lang_field('button_text');
 $firstBannerImage = !empty($banners[0]['image_path']) ? $banners[0]['image_path'] : '';
+
+// Get thumbnail images for pagination (use image_path or fallback)
+$bulletImages = [];
+foreach ($banners as $banner) {
+    $bulletImages[] = $banner['image_path'] ?: 'assets/images/ban-sm1.png';
+}
+if (empty($bulletImages)) $bulletImages = ['assets/images/ban-sm1.png', 'assets/images/ban-sm2.png', 'assets/images/ban-sm3.png'];
 ?>
 <!DOCTYPE html>
 <html lang="<?= $l ?>">
@@ -177,6 +184,9 @@ $firstBannerImage = !empty($banners[0]['image_path']) ? $banners[0]['image_path'
   <?php include 'includes/scripts.php'; ?>
 
   <script>
+    // Pass banner thumbnail images to JavaScript
+    window.bannerBulletImages = <?= json_encode($bulletImages) ?>;
+  
     document.addEventListener("DOMContentLoaded", function () {
       const popup = document.getElementById("popup");
       const close = document.getElementById("close");

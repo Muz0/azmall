@@ -135,6 +135,9 @@ $navLink = function(string $url, string $key) use ($phpSelf): void {
                 <?php $navLink(base_url('password.php'),       'nav_password'); ?>
 
             </nav>
+            <footer class="sidebar__footer">
+                <small>© 2026 Azmall. All rights reserved.</small>
+            </footer>
         </aside>
         <main class="content">
 <?php else: ?>

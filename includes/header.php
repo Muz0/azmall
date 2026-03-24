@@ -1,5 +1,10 @@
 <!------------- Header Section start ----------->
 <?php if (!function_exists('lang')) { require_once __DIR__ . '/lang.php'; } ?>
+<!-- Google Tag Manager (noscript) -->
+<?php if ($gtmId = site_setting('gtm_container_id')): ?>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= htmlspecialchars($gtmId) ?>"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<?php endif; ?>
 <?php include __DIR__ . '/sidebar.php'; ?>
 <div class="cyc-menu-wrapper">
   <div class="container-fluid">

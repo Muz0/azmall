@@ -1,5 +1,8 @@
 RewriteEngine On
 
+# Custom 404 error page
+ErrorDocument 404 /404.php
+
 # Disable directory listing
 Options -Indexes
 

@@ -88,6 +88,32 @@ $currentPostTitle = $post[$titleField] ?? '';
 <head>
   <title><?= page_title($postTitle) ?></title>
   <?php include 'includes/head.php'; ?>
+  
+  <!-- Schema.org BlogPosting Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": <?= json_encode($postTitle) ?>,
+    "description": <?= json_encode(htmlspecialchars($post[$summaryField] ?? '')) ?>,
+    "image": <?= json_encode($postCover) ?>,
+    "datePublished": <?= json_encode($post['published_at'] ?? $post['created_at'] ?? '') ?>,
+    "dateModified": <?= json_encode($post['updated_at'] ?? '') ?>,
+    "author": {
+      "@type": "Person",
+      "name": <?= json_encode($postAuthor) ?>
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": <?= json_encode(site_setting('og_site_name', 'Azmall')) ?>,
+      "logo": {
+        "@type": "ImageObject",
+        "url": "<?= htmlspecialchars(site_setting('og_default_image', '') ?: 'assets/images/og-default.jpg') ?>"
+      }
+    },
+    "url": <?= json_encode((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . $_SERVER['REQUEST_URI']) ?>
+  }
+  </script>
 </head>
 
 <body>

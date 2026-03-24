@@ -85,6 +85,34 @@ $whatsappUrl = 'https://wa.me/' . site_setting('whatsapp_phone', '994XXXXXXXXX')
 <head>
   <title><?= page_title($productName) ?></title>
   <?php include 'includes/head.php'; ?>
+  
+  <!-- Schema.org Product Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": <?= json_encode($productName) ?>,
+    "description": <?= json_encode(htmlspecialchars($product[$descField] ?? '')) ?>,
+    "image": <?= json_encode(!empty($product['cover']) ? $product['cover'] : 'assets/images/og-default.jpg') ?>,
+    "sku": <?= json_encode($product['sku'] ?? '') ?>,
+    "brand": {
+      "@type": "Brand",
+      "name": <?= json_encode($product['brand'] ?? 'Azmall') ?>
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": <?= json_encode((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? '') . $_SERVER['REQUEST_URI']) ?>,
+      "priceCurrency": "AZN",
+      "price": <?= json_encode($salePrice ?? $price ?? 0) ?>,
+      "priceValidUntil": "<?= date('Y-m-d', strtotime('+1 year')) ?>",
+      "availability": <?= json_encode($product['stock_status'] === 'in_stock' ? 'https://schema.org/InStock' : ($product['stock_status'] === 'out_of_stock' ? 'https://schema.org/OutOfStock' : 'https://schema.org/PreOrder')) ?>,
+      "seller": {
+        "@type": "Organization",
+        "name": <?= json_encode(site_setting('og_site_name', 'Azmall')) ?>
+      }
+    }
+  }
+  </script>
 </head>
 
 <body>

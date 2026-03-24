@@ -4,9 +4,6 @@
 <?php else: ?>
     </main>
 <?php endif; ?>
-    <footer class="footer">
-        <small>&copy; <?= date('Y') ?> Azmall. All rights reserved.</small>
-    </footer>
 
     <!-- ✅ Load TinyMCE first -->
     <script src="https://cdn.jsdelivr.net/npm/tinymce@6/tinymce.min.js" referrerpolicy="origin"></script>

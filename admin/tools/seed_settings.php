@@ -34,6 +34,15 @@ $settings = [
     'youtube_video_id'  => 'bRkCaokU3tA',
     'google_maps_embed' => '',
     'video_thumbnail'   => 'assets/images/banner-video.png',
+    // SEO
+    'meta_description'  => 'Bicycle Shop; Sizə uyğun məhsulu tapın; Onlayn alış-veriş mağazası; Tək şəxsiyyət vəsiqəsi ilə kredit',
+    'meta_keywords'     => 'Azmall Az, Velosiped, Uşaq arabası, Yolka, Onlayn alış-veriş',
+    'og_default_image'  => '',
+    'og_site_name'      => 'Azmall.az',
+    // Analytics
+    'ga4_measurement_id' => '',
+    'gtm_container_id'   => '',
+    'fb_pixel_id'        => '',
 ];
 
 try {
