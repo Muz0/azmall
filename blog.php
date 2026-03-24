@@ -18,11 +18,14 @@ $post = $slug !== '' ? $postsRepo->findBySlug($slug) : null;
 if (!$post || ($post['status'] ?? '') !== 'published') {
     $currentPage = 'blog';
     $pageTitle   = lang('blog');
+    
+    // Check if any published blogs exist to decide back button destination
+    $hasBlogs = $postsRepo->countPublished() > 0;
     ?>
     <!DOCTYPE html>
     <html lang="<?= $l ?>">
     <head>
-      <title><?= htmlspecialchars($pageTitle) ?> - Azmall Az</title>
+      <title><?= htmlspecialchars($pageTitle) ?> - Azmall</title>
       <?php include 'includes/head.php'; ?>
     </head>
     <body>
@@ -30,10 +33,18 @@ if (!$post || ($post['status'] ?? '') !== 'published') {
       <?php include 'includes/header.php'; ?>
       <?php include 'includes/breadcrumb.php'; ?>
       <div class="cyc-bgcover" style="text-align:center; padding:4rem 1rem;">
-        <p style="font-size:1.2rem; color:#797979;">Post not found.</p>
-        <a href="<?= lang_url('blogs.php') ?>" class="cyc-btn" style="display:inline-block; margin-top:1rem;">
-          &larr; <?= htmlspecialchars(lang('blog')) ?>
-        </a>
+        <p style="font-size:1.2rem; color:#797979;">
+          <?= htmlspecialchars(lang('no_blog_post')) ?>
+        </p>
+        <?php if ($hasBlogs): ?>
+          <a href="<?= lang_url('blogs.php') ?>" class="cyc-btn" style="display:inline-block; margin-top:1rem;">
+            <?= htmlspecialchars(lang('back_to_blogs')) ?>
+          </a>
+        <?php else: ?>
+          <a href="<?= lang_url('shop.php') ?>" class="cyc-btn" style="display:inline-block; margin-top:1rem;">
+            <?= htmlspecialchars(lang('back_to_shop')) ?>
+          </a>
+        <?php endif; ?>
       </div>
       <?php include 'includes/footer.php'; ?>
       <?php include 'includes/scripts.php'; ?>
@@ -69,11 +80,13 @@ $recentPosts = $postsRepo->latest(4);
 
 // Sidebar: categories from post
 $postCategories = $post['categories'] ?? [];
+$currentPostUrl = lang_url('blog.php?slug=' . urlencode($post['slug'] ?? ''));
+$currentPostTitle = $post[$titleField] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="<?= $l ?>">
 <head>
-  <title><?= $postTitle ?> - Azmall Az</title>
+  <title><?= $postTitle ?> - Azmall</title>
   <?php include 'includes/head.php'; ?>
 </head>
 
@@ -168,7 +181,7 @@ $postCategories = $post['categories'] ?? [];
             </div>
             <?php endif; ?>
             <div class="cyc-widgets cyc-categories">
-              <h3>Recent Blogs</h3>
+              <h3><?= htmlspecialchars(lang('recent_blogs')) ?></h3>
               <?php foreach ($recentPosts as $recent):
                 $recentTitle = htmlspecialchars($recent[$titleField] ?? '');
                 $recentSummary = htmlspecialchars($recent[$summaryField] ?? '');

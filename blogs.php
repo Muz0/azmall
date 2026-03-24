@@ -38,7 +38,12 @@ $lastPage  = $paginated['last_page'];
         <div class="row">
           <?php if (empty($posts)): ?>
             <div class="col-12" style="text-align:center; padding:4rem 1rem;">
-              <p style="font-size:1.2rem; color:#797979;">No blog posts found.</p>
+              <p style="font-size:1.2rem; color:#797979;">
+                <?= htmlspecialchars(lang('no_blogs')) ?>
+              </p>
+              <a href="<?= lang_url('shop.php') ?>" class="cyc-btn" style="display:inline-block; margin-top:1rem;">
+                <?= htmlspecialchars(lang('back_to_shop')) ?>
+              </a>
             </div>
           <?php else: ?>
             <?php foreach ($posts as $post):
