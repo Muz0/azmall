@@ -1,0 +1,29 @@
+# Environment
+.env
+*.log
+.claude/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (if dynamic)
+uploads/*
+!uploads/.gitkeep
+
+# Cache
+*.cache
+.php_cs.cache

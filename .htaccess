@@ -1,0 +1,45 @@
+RewriteEngine On
+
+# Disable directory listing
+Options -Indexes
+
+# Security: block direct access to sensitive files/dirs
+RewriteRule ^\.git(/|$) - [F,L]
+RewriteRule ^admin/\.env(\.example)?$ - [F,L]
+RewriteRule ^admin/lib/ - [F,L]
+RewriteRule ^admin/tools/ - [F,L]
+RewriteRule ^admin/views/ - [F,L]
+RewriteRule ^admin/storage/(?!uploads/) - [F,L]
+
+# Prevent PHP execution inside uploads
+<FilesMatch "\.php$">
+  <If "%{REQUEST_URI} =~ m#/admin/storage/uploads/#">
+    Require all denied
+  </If>
+</FilesMatch>
+
+# Strip .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Gzip compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml font/woff2 font/woff
+</IfModule>
+
+# Browser caching for static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg        "access plus 1 month"
+    ExpiresByType image/png         "access plus 1 month"
+    ExpiresByType image/webp        "access plus 1 month"
+    ExpiresByType image/svg+xml     "access plus 1 month"
+    ExpiresByType image/gif         "access plus 1 month"
+    ExpiresByType image/x-icon      "access plus 1 month"
+    ExpiresByType text/css          "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType text/javascript       "access plus 1 week"
+    ExpiresByType font/woff2        "access plus 6 months"
+    ExpiresByType font/woff         "access plus 6 months"
+</IfModule>

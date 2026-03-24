@@ -15,6 +15,7 @@ Project: Azmall HTML
       }
       /*-------------- Cycling Functions Calling -------------------------------------------------*/
       this.cyc_loader();
+      this.cyc_sticky_header();
       this.cyc_nav_menu();
       this.cyc_banner_slider();
       this.cyc_listgrid_view();
@@ -32,19 +33,33 @@ Project: Azmall HTML
         $(".cyc-spin").delay(500).fadeOut("slow");
       });
     },
+    // sticky/pinned header
+    cyc_sticky_header: function () {
+      var $header = $('.cyc-menu-wrapper');
+      // Skip scroll toggle for inner pages that are always opaque
+      if ($header.hasClass('cyc-menu-innerbread')) return;
+      function toggleScrolled() {
+        if ($(window).scrollTop() > 40) {
+          $header.addClass('cyc-header-scrolled');
+        } else {
+          $header.removeClass('cyc-header-scrolled');
+        }
+      }
+      $(window).on('scroll', toggleScrolled);
+      toggleScrolled(); // run on load in case page is refreshed mid-scroll
+    },
     // nav menu toggle
     cyc_nav_menu: function () {
-      $(document).on("click", function (event) {
-        var $trigger = $(".cyc-toggle-btn");
-        if ($trigger !== event.target && !$trigger.has(event.target).length) {
-          $("body").removeClass("cyc-menu-open");
-        }
-      });
-      $(".cyc-toggle-btn").click(function () {
-        $("body").toggleClass("cyc-menu-open");
-      });
+      function openSidebar()  { $("body").addClass("cyc-sidebar-open"); }
+      function closeSidebar() { $("body").removeClass("cyc-sidebar-open"); }
 
-      //submenu
+      $(".cyc-toggle-btn").on("click", openSidebar);
+      $(".cyc-sidebar-close, .cyc-sidebar-overlay").on("click", closeSidebar);
+
+      // close on nav link click (page navigation)
+      $(".cyc-sidebar-nav a").on("click", closeSidebar);
+
+      // submenu (desktop)
       $('.cyc-has-menu > a').click(function (event) {
         event.stopPropagation();
         var $submenu = $(this).next('.cyc-submenu');
@@ -56,13 +71,14 @@ Project: Azmall HTML
       });
       $(document).on("click", function (event) {
         if (!$(event.target).closest('.cyc-has-menu').length) {
-          $('.cyc-submenu').removeClass('cyc-submenu-open')
+          $('.cyc-submenu').removeClass('cyc-submenu-open');
         }
-      })
+      });
     },
 
     // care slider
     cyc_banner_slider: function (){
+      if (typeof Swiper === 'undefined' || !document.querySelector('.cyc-banner-slider')) return;
       var image = ["assets/images/ban-sm1.png","assets/images/ban-sm2.png", "assets/images/ban-sm3.png" ]
       var bannerSwiper = new Swiper(".cyc-banner-slider", {
         loop: true,
@@ -119,6 +135,7 @@ Project: Azmall HTML
 
     },
     Select2: function () {
+      if (typeof $.fn.select2 === 'undefined') return;
       $('.mySelect').select2({
         placeholder: 'Select an option',
         width: '100%',
